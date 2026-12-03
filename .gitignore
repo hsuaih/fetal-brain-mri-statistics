@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env*
+*.csv
+*.tsv
+*.xls*
+*.nii*
+*.dcm
+*.gii
+*.png
+*.pdf
+results/
+data/
