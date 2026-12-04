@@ -4,11 +4,10 @@ Python scripts for four analyses of fetal brain MRI structural features at 24–
 
 | Script | Analysis and outputs |
 | --- | --- |
-| run_table9_main_effect.py | Group main effects from nested ANCOVA models with linear and quadratic gestational age and sex. Outputs adjusted means, partial eta squared, BH-adjusted p-values, and violin plots with sex-adjusted LOWESS curves. |
-| run_table9_interaction_effect.py | Joint group-by-gestational-age interaction test with sex adjustment. Outputs BH-adjusted p-values and fitted curves with pointwise 95% confidence bands. |
-| run_table9_two_week_windows.py | Within-window ANCOVA with age and sex adjustment, Holm-adjusted pairwise contrasts, sample counts, and the earliest qualifying window. The final window spans weeks 36–38. |
-| run_table9_window_roc_youden.py | Exploratory single-feature ROC analyses by window. Outputs AUC, Youden cutoffs, peak windows, and ROC plots. Direction, window, and cutoff are selected within the same cohort. |
-| plot_table9_trajectories.py | Shared plotting functions used by the four entry points. |
+| run_main_effect.py | Group main effects from nested ANCOVA models with linear and quadratic gestational age and sex. Outputs adjusted means, partial eta squared, BH-adjusted p-values, and violin plots with sex-adjusted LOWESS curves. |
+| run_interaction_effect.py | Joint group-by-gestational-age interaction test with sex adjustment. Outputs BH-adjusted p-values and fitted curves with pointwise 95% confidence bands. |
+| run_two_week_windows.py | Within-window ANCOVA with age and sex adjustment, Holm-adjusted pairwise contrasts, sample counts, and the earliest qualifying window. The final window spans weeks 36–38. |
+| run_window_roc_youden.py | Exploratory single-feature ROC analyses by window. Outputs AUC, Youden cutoffs, peak windows, and ROC plots. Direction, window, and cutoff are selected within the same cohort. |
 
 ## Run the analyses
 
@@ -23,10 +22,10 @@ Supply an authorised analysis CSV with the original feature headers and column o
 Put your input CSV and the outputs in directories of your choice. Replace the example input filename below with your local CSV. Run the window analysis before the ROC analysis.
 
 ```sh
-python run_table9_main_effect.py --input cohort.csv --output results/main_effect.csv
-python run_table9_interaction_effect.py --input cohort.csv --output results/interaction_effect.csv
-python run_table9_two_week_windows.py --input cohort.csv --outdir results/two_week_windows
-python run_table9_window_roc_youden.py --input cohort.csv --outdir results/window_roc_youden --earliest results/two_week_windows/earliest_significant_windows.csv
+python run_main_effect.py --input cohort.csv --output results/main_effect.csv
+python run_interaction_effect.py --input cohort.csv --output results/interaction_effect.csv
+python run_two_week_windows.py --input cohort.csv --outdir results/two_week_windows
+python run_window_roc_youden.py --input cohort.csv --outdir results/window_roc_youden --earliest results/two_week_windows/earliest_significant_windows.csv
 ```
 
 ## Scope

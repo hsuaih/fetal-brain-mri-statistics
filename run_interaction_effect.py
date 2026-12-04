@@ -6,8 +6,7 @@ from pathlib import Path
 import numpy as np
 from scipy.stats import f, t
 
-from run_table9_main_effect import GROUPS, apply_bh, read_table9
-from plot_table9_trajectories import COLORS, PLOT_GROUPS, WEEKS, plt
+from run_main_effect import COLORS, GROUPS, PLOT_GROUPS, WEEKS, apply_bh, plt, read_feature_table
 
 FIELDS = (
     "domain", "metric", "n", "n_AGA", "n_SGA", "n_LGA", "df_interaction_joint",
@@ -107,7 +106,7 @@ def main():
         raise FileExistsError(args.output)
     figures = args.figures_dir or args.output.parent / "interaction_figures"
 
-    rows, groups, sexes, ga, additive, domains = read_table9(args.input)
+    rows, groups, sexes, ga, additive, domains = read_feature_table(args.input)
     full = interaction_design(additive)
     ga_mean = ga.mean()
     male_weight = np.mean(sexes == "男")

@@ -6,8 +6,7 @@ from pathlib import Path
 import numpy as np
 from scipy.stats import f, t
 
-from plot_table9_trajectories import plt
-from run_table9_main_effect import GROUPS, apply_bh, read_table9
+from run_main_effect import GROUPS, apply_bh, plt, read_feature_table
 
 WINDOWS = (
     ("24-25", 24, 26), ("26-27", 26, 28), ("28-29", 28, 30),
@@ -151,7 +150,7 @@ def main():
     parser.add_argument("--input", type=Path, required=True)
     parser.add_argument("--outdir", type=Path, required=True)
     args = parser.parse_args()
-    rows, groups, sex, ga, _, domains = read_table9(args.input)
+    rows, groups, sex, ga, _, domains = read_feature_table(args.input)
     values = {metric: np.array([float(r[metric]) if r[metric].strip() else np.nan for r in rows])
               for _, metrics in domains for metric in metrics}
     tests, pairs, sizes = [], [], []

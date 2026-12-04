@@ -1,4 +1,4 @@
-"""Exploratory within-window single-marker ROC and Youden cutoffs for Table 9."""
+"""Exploratory within-window single-marker ROC and Youden cutoffs."""
 import argparse
 from itertools import groupby
 from pathlib import Path
@@ -6,9 +6,8 @@ from pathlib import Path
 import numpy as np
 from scipy.stats import beta
 
-from plot_table9_trajectories import plt
-from run_table9_main_effect import read_table9
-from run_table9_two_week_windows import PAIRS, WINDOWS, write_csv
+from run_main_effect import plt, read_feature_table
+from run_two_week_windows import PAIRS, WINDOWS, write_csv
 
 MIN_PER_GROUP = 10
 N_BOOT = 500
@@ -175,7 +174,7 @@ def main():
     from csv import DictReader
     with args.earliest.open(encoding="utf-8-sig", newline="") as stream:
         earliest = {r["metric"]: r["earliest_divergence_global"] for r in DictReader(stream)}
-    rows, groups, _, ga, _, domains = read_table9(args.input)
+    rows, groups, _, ga, _, domains = read_feature_table(args.input)
     rng = np.random.default_rng(SEED)
     tests, curves = [], {}
     for domain, metrics in domains:
